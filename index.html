@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b100d">
+<meta name="description" content="LIS Library: tu biblioteca digital para organizar y acceder a tus juegos y aplicaciones.">
+<title>LIS Library | Official</title>
+
+<style>
+:root {
+  --bg: #0b100d;
+  --panel: #121b15;
+  --green: #65c889;
+  --white: #f2f5f2;
+  --muted: #a0afa4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+nav {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+  border-bottom: 1px solid #243129;
+  background: #0b100d;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--green); }
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--green); }
+
+.hero {
+  min-height: 600px;
+  padding: 120px 10%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #1b3c29 0%, transparent 65%);
+}
+
+.tag {
+  color: var(--green);
+  border: 1px solid #326b46;
+  padding: 6px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.1;
+  max-width: 850px;
+  margin-bottom: 25px;
+}
+
+h1 span { color: var(--green); }
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #08120b;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #8ce0a8;
+  transform: translateY(-3px);
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #41634b;
+  color: var(--white);
+  margin-left: 10px;
+}
+
+section {
+  padding: 85px 10%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.section-desc {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 45px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.feature {
+  background: var(--panel);
+  border: 1px solid #26372b;
+  border-radius: 13px;
+  padding: 30px;
+  transition: .2s;
+}
+
+.feature:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+}
+
+.feature .icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.download {
+  background: #111a14;
+  text-align: center;
+  border-top: 1px solid #25372b;
+  border-bottom: 1px solid #25372b;
+}
+
+.download p {
+  color: var(--muted);
+  margin: 15px auto 30px;
+  max-width: 550px;
+}
+
+.status {
+  display: inline-block;
+  color: var(--green);
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  color: #829087;
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--green);
+  text-decoration: none;
+}
+
+@media(max-width: 700px) {
+  nav { padding: 0 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .hero { padding: 90px 6%; min-height: 520px; }
+  section { padding: 65px 6%; }
+  .features { grid-template-columns: 1fr; }
+  .secondary { margin: 12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">LIS <span>LIBRARY</span></div>
+  <div>
+    <a href="#inicio">Inicio</a>
+    <a href="#features">Características</a>
+    <a href="#descargas">Descargas</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="tag">YOUR DIGITAL LIBRARY</div>
+
+  <h1>Todo tu mundo digital.<br>
+  <span>En un solo lugar.</span></h1>
+
+  <p>
+    Organizá tus juegos y aplicaciones.
+    Accedé a tu biblioteca de una manera
+    sencilla, moderna y personalizada.
+  </p>
+
+  <div>
+    <a href="#descargas" class="btn">Explorar LIS Library</a>
+    <a href="https://github.com/lis7897/LIS-Library"
+       class="btn secondary">GitHub</a>
+  </div>
+</header>
+
+<section id="features">
+  <h2 class="section-title">Una nueva experiencia</h2>
+  <p class="section-desc">
+    Diseñada para mantener tu mundo digital organizado.
+  </p>
+
+  <div class="features">
+    <article class="feature">
+      <div class="icon">📚</div>
+      <h3>Tu biblioteca</h3>
+      <p>Organizá tus juegos y aplicaciones desde un solo lugar.</p>
+    </article>
+
+    <article class="feature">
+      <div class="icon">⚡</div>
+      <h3>Acceso rápido</h3>
+      <p>Encontrá y abrí tus programas fácilmente.</p>
+    </article>
+
+    <article class="feature">
+      <div class="icon">🎨</div>
+      <h3>Personalización</h3>
+      <p>Una experiencia visual moderna y pensada para vos.</p>
+    </article>
+  </div>
+</section>
+
+<section class="download" id="descargas">
+  <h2 class="section-title">Descubrí LIS Library</h2>
+  <p>
+    Estamos preparando la versión descargable
+    para Windows. Muy pronto podrás conseguirla
+    desde nuestra página oficial.
+  </p>
+
+  <a href="https://github.com/lis7897/LIS-Library"
+     class="btn">Ver proyecto en GitHub</a>
+
+  <div class="status">● DESCARGA PRÓXIMAMENTE</div>
+</section>
+
+<footer>
+  <p>© 2026 LIS Library. Todos los derechos reservados.</p>
+  <p>Desarrollado por <a href="https://github.com/lis7897">LIS</a></p>
+</footer>
+
+</body>
+</html>
