@@ -4,17 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b100d">
-<meta name="description" content="LIS Library: tu biblioteca digital para organizar y acceder a tus juegos y aplicaciones.">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="LIS Library: tu biblioteca digital de juegos y aplicaciones.">
 <title>LIS Library | Official</title>
 
 <style>
 :root {
-  --bg: #0b100d;
-  --panel: #121b15;
-  --green: #65c889;
-  --white: #f2f5f2;
-  --muted: #a0afa4;
+  --bg: #101014;
+  --sidebar: #15151b;
+  --panel: #19191f;
+  --panel2: #202027;
+  --pink: #F08AB8;
+  --pink2: #C66B99;
+  --text: #F5F2F4;
+  --muted: #aaa4ae;
+  --border: #302b33;
 }
 
 * {
@@ -27,266 +31,593 @@ html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
-  color: var(--white);
-  font-family: Arial, sans-serif;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
   line-height: 1.6;
 }
 
-nav {
-  height: 75px;
+a { color: inherit; text-decoration: none; }
+
+.layout {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 8%;
-  border-bottom: 1px solid #243129;
-  background: #0b100d;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: bold;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--pink);
+  margin: 4px 10px 38px;
+}
+
+.logo span { color: white; }
+
+.nav-label {
+  font-size: 10px;
   letter-spacing: 2px;
+  color: #77717b;
+  margin: 15px 12px 10px;
+  font-weight: bold;
 }
 
-.logo span { color: var(--green); }
-
-nav a {
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  margin: 3px 0;
   color: var(--muted);
-  text-decoration: none;
-  margin-left: 22px;
+  border-radius: 8px;
   font-size: 14px;
+  transition: .2s;
 }
 
-nav a:hover { color: var(--green); }
+.nav-link:hover,
+.nav-link.active {
+  background: #332330;
+  color: var(--pink);
+}
+
+.nav-link .ico {
+  font-size: 17px;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 10px 0;
+  border-top: 1px solid var(--border);
+  color: #77717b;
+  font-size: 12px;
+}
+
+/* MAIN */
+
+main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  min-width: 0;
+}
+
+.topbar {
+  height: 70px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: #121217;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.top-title {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.version {
+  font-size: 11px;
+  color: var(--pink);
+  background: #332330;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* HERO */
 
 .hero {
-  min-height: 600px;
-  padding: 120px 10%;
-  text-align: center;
+  padding: 90px 8%;
+  min-height: 470px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
   background:
-    radial-gradient(ellipse at 50% 20%, #1b3c29 0%, transparent 65%);
+    radial-gradient(ellipse at 80% 20%, #48283a 0%, transparent 45%),
+    linear-gradient(120deg, #15151b, #101014);
+  border-bottom: 1px solid var(--border);
 }
 
-.tag {
-  color: var(--green);
-  border: 1px solid #326b46;
-  padding: 6px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
+.eyebrow {
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
 }
 
-h1 {
-  font-size: clamp(38px, 7vw, 70px);
-  line-height: 1.1;
-  max-width: 850px;
-  margin-bottom: 25px;
+.hero h1 {
+  font-size: clamp(38px, 6vw, 67px);
+  line-height: 1.12;
+  max-width: 750px;
+  margin-bottom: 23px;
 }
 
-h1 span { color: var(--green); }
+.hero h1 span { color: var(--pink); }
 
 .hero p {
   color: var(--muted);
-  max-width: 600px;
-  font-size: 17px;
-  margin-bottom: 35px;
+  max-width: 550px;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .btn {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 8px;
-  background: var(--green);
-  color: #08120b;
-  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  background: var(--pink);
+  color: #171018;
+  font-size: 13px;
   font-weight: bold;
   transition: .2s;
+  display: inline-block;
 }
 
 .btn:hover {
-  background: #8ce0a8;
+  background: #ffacd0;
   transform: translateY(-3px);
 }
 
-.secondary {
+.btn-outline {
   background: transparent;
-  border: 1px solid #41634b;
-  color: var(--white);
-  margin-left: 10px;
+  border: 1px solid #66505f;
+  color: var(--text);
 }
+
+.btn-outline:hover {
+  background: #332330;
+  color: var(--pink);
+}
+
+/* SECTIONS */
 
 section {
-  padding: 85px 10%;
+  padding: 75px 8%;
+  scroll-margin-top: 85px;
 }
 
-.section-title {
-  text-align: center;
-  font-size: 35px;
-  margin-bottom: 15px;
+.section-heading {
+  margin-bottom: 30px;
 }
 
-.section-desc {
-  text-align: center;
-  color: var(--muted);
-  margin-bottom: 45px;
+.section-heading small {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
 }
 
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.feature {
-  background: var(--panel);
-  border: 1px solid #26372b;
-  border-radius: 13px;
-  padding: 30px;
-  transition: .2s;
-}
-
-.feature:hover {
-  border-color: var(--green);
-  transform: translateY(-5px);
-}
-
-.feature .icon {
+.section-heading h2 {
   font-size: 30px;
-  margin-bottom: 15px;
+  margin-top: 5px;
 }
 
-.feature h3 {
-  margin-bottom: 10px;
-}
-
-.feature p {
+.section-heading p {
   color: var(--muted);
   font-size: 14px;
+  margin-top: 8px;
 }
 
-.download {
-  background: #111a14;
-  text-align: center;
-  border-top: 1px solid #25372b;
-  border-bottom: 1px solid #25372b;
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.download p {
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 11px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pink2);
+  background: #211c23;
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #332330;
+  color: var(--pink);
+  font-size: 23px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.card p {
   color: var(--muted);
-  margin: 15px auto 30px;
-  max-width: 550px;
+  font-size: 13px;
 }
 
-.status {
-  display: inline-block;
-  color: var(--green);
-  font-size: 13px;
-  margin-top: 18px;
+/* ABOUT */
+
+.about {
+  background: #15151b;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
+
+.about-box {
+  max-width: 750px;
+}
+
+.about-box p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+/* NEWS */
+
+.news-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.news-tag {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.news-card h3 {
+  margin: 12px 0 8px;
+}
+
+.news-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* FOOTER */
 
 footer {
   padding: 30px 8%;
-  text-align: center;
-  color: #829087;
-  font-size: 13px;
+  background: #0c0c10;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #817a84;
+  font-size: 12px;
 }
 
-footer a {
-  color: var(--green);
-  text-decoration: none;
+footer strong { color: var(--pink); }
+
+footer a:hover { color: var(--pink); }
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 100%;
+    height: 65px;
+    bottom: auto;
+    right: 0;
+    padding: 0 15px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 4px;
+  }
+
+  .nav-label,
+  .sidebar-bottom,
+  .nav-link span:not(.ico) {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 10px;
+    margin: 0;
+  }
+
+  .nav-link .ico {
+    width: auto;
+  }
+
+  main {
+    margin-left: 0;
+    width: 100%;
+    padding-top: 65px;
+  }
+
+  .topbar {
+    height: 53px;
+  }
+
+  .hero {
+    padding: 75px 7%;
+    min-height: 430px;
+  }
+
+  section { padding: 60px 7%; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  footer { padding: 25px 7%; }
 }
 
-@media(max-width: 700px) {
-  nav { padding: 0 5%; }
-  nav a { margin-left: 10px; font-size: 12px; }
-  .hero { padding: 90px 6%; min-height: 520px; }
-  section { padding: 65px 6%; }
-  .features { grid-template-columns: 1fr; }
-  .secondary { margin: 12px 0 0; }
+@media(max-width: 380px) {
+  .logo { font-size: 17px; }
+  .nav-link { padding: 8px; }
 }
 </style>
 </head>
 
 <body>
 
-<nav>
+<div class="layout">
+
+<aside class="sidebar">
+
   <div class="logo">LIS <span>LIBRARY</span></div>
-  <div>
-    <a href="#inicio">Inicio</a>
-    <a href="#features">Características</a>
-    <a href="#descargas">Descargas</a>
+
+  <nav>
+    <div class="nav-label">GENERAL</div>
+
+    <a class="nav-link active" href="#inicio">
+      <span class="ico">⌂</span>
+      <span>Inicio</span>
+    </a>
+
+    <a class="nav-link" href="#caracteristicas">
+      <span class="ico">▦</span>
+      <span>Características</span>
+    </a>
+
+    <div class="nav-label">INFORMACIÓN</div>
+
+    <a class="nav-link" href="#novedades">
+      <span class="ico">✦</span>
+      <span>Novedades</span>
+    </a>
+
+    <a class="nav-link" href="#acerca">
+      <span class="ico">ⓘ</span>
+      <span>Acerca de</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    LIS Library Official Website
   </div>
-</nav>
 
-<header class="hero" id="inicio">
-  <div class="tag">YOUR DIGITAL LIBRARY</div>
+</aside>
 
-  <h1>Todo tu mundo digital.<br>
-  <span>En un solo lugar.</span></h1>
+<main>
 
-  <p>
-    Organizá tus juegos y aplicaciones.
-    Accedé a tu biblioteca de una manera
-    sencilla, moderna y personalizada.
-  </p>
-
-  <div>
-    <a href="#descargas" class="btn">Explorar LIS Library</a>
-    <a href="https://github.com/lis7897/LIS-Library"
-       class="btn secondary">GitHub</a>
-  </div>
+<header class="topbar">
+  <div class="top-title">Inicio / LIS Library</div>
+  <div class="version">PROYECTO EN DESARROLLO</div>
 </header>
 
-<section id="features">
-  <h2 class="section-title">Una nueva experiencia</h2>
-  <p class="section-desc">
-    Diseñada para mantener tu mundo digital organizado.
+<div class="hero" id="inicio">
+
+  <div class="eyebrow">YOUR DIGITAL LIBRARY</div>
+
+  <h1>
+    Tu colección.<br>
+    <span>Tu propio espacio.</span>
+  </h1>
+
+  <p>
+    LIS Library reúne tus juegos y aplicaciones
+    en una biblioteca digital sencilla,
+    organizada y personalizable.
   </p>
 
-  <div class="features">
-    <article class="feature">
-      <div class="icon">📚</div>
-      <h3>Tu biblioteca</h3>
-      <p>Organizá tus juegos y aplicaciones desde un solo lugar.</p>
-    </article>
+  <div class="actions">
+    <a href="#caracteristicas" class="btn">
+      Explorar características
+    </a>
 
-    <article class="feature">
-      <div class="icon">⚡</div>
-      <h3>Acceso rápido</h3>
-      <p>Encontrá y abrí tus programas fácilmente.</p>
-    </article>
-
-    <article class="feature">
-      <div class="icon">🎨</div>
-      <h3>Personalización</h3>
-      <p>Una experiencia visual moderna y pensada para vos.</p>
-    </article>
+    <a href="https://github.com/lis7897/LIS-Library"
+       target="_blank" rel="noopener"
+       class="btn btn-outline">
+      Ver en GitHub ↗
+    </a>
   </div>
+
+</div>
+
+<section id="caracteristicas">
+
+  <div class="section-heading">
+    <small>EXPERIENCIA LIS</small>
+    <h2>Una biblioteca diferente.</h2>
+    <p>Todo lo que necesitás para organizar tu mundo digital.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="card-icon">▣</div>
+      <h3>Biblioteca personal</h3>
+      <p>Reuní tus juegos y aplicaciones en un solo espacio.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Acceso rápido</h3>
+      <p>Encontrá y abrí tus programas desde tu biblioteca.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-icon">✿</div>
+      <h3>Estilo personalizado</h3>
+      <p>Una interfaz moderna con identidad visual propia.</p>
+    </article>
+
+  </div>
+
 </section>
 
-<section class="download" id="descargas">
-  <h2 class="section-title">Descubrí LIS Library</h2>
-  <p>
-    Estamos preparando la versión descargable
-    para Windows. Muy pronto podrás conseguirla
-    desde nuestra página oficial.
-  </p>
+<section class="about" id="acerca">
 
-  <a href="https://github.com/lis7897/LIS-Library"
-     class="btn">Ver proyecto en GitHub</a>
+  <div class="about-box">
+    <div class="section-heading">
+      <small>CONOCÉ EL PROYECTO</small>
+      <h2>¿Qué es LIS Library?</h2>
+    </div>
 
-  <div class="status">● DESCARGA PRÓXIMAMENTE</div>
+    <p>
+      LIS Library es un proyecto independiente
+      creado para ofrecer una forma cómoda
+      de organizar juegos y aplicaciones.
+    </p>
+
+    <p>
+      Nuestro objetivo es desarrollar una
+      experiencia sencilla, personalizable
+      y en constante evolución.
+    </p>
+
+    <p>
+      Cada actualización busca mejorar
+      la experiencia y ampliar las posibilidades
+      de la biblioteca.
+    </p>
+  </div>
+
+</section>
+
+<section id="novedades">
+
+  <div class="section-heading">
+    <small>ACTUALIZACIONES</small>
+    <h2>Novedades del proyecto.</h2>
+    <p>Conocé el estado y la evolución de LIS Library.</p>
+  </div>
+
+  <div class="news-card">
+    <div class="news-tag">SITIO OFICIAL</div>
+    <h3>¡Bienvenidos a LIS Library!</h3>
+    <p>
+      Nuestra página oficial ya está disponible.
+      Estamos preparando las próximas novedades
+      y futuras versiones de la aplicación.
+    </p>
+  </div>
+
 </section>
 
 <footer>
-  <p>© 2026 LIS Library. Todos los derechos reservados.</p>
-  <p>Desarrollado por <a href="https://github.com/lis7897">LIS</a></p>
+  <div>© 2026 <strong>LIS LIBRARY</strong></div>
+
+  <div>
+    <a href="https://github.com/lis7897/LIS-Library"
+       target="_blank" rel="noopener">GitHub</a>
+    &nbsp; · &nbsp;
+    Desarrollado por LIS
+  </div>
 </footer>
+
+</main>
+</div>
+
+<script>
+const links = document.querySelectorAll('.nav-link');
+
+links.forEach(link => {
+  link.addEventListener('click', () => {
+    links.forEach(item => item.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+const sections = document.querySelectorAll('main section, .hero');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      links.forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === '#' + id
+        );
+      });
+    }
+  });
+}, { threshold: 0.25 });
+
+sections.forEach(section => observer.observe(section));
+</script>
 
 </body>
 </html>
