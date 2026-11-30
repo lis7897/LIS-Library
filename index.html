@@ -3,774 +3,672 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
-
-<meta name="description" content="LIS Library - Tu biblioteca digital de juegos y aplicaciones.">
-
-<title>LIS Library | Official</title>
-
-<link rel="icon" href="favicon.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0D12">
+<meta name="description" content="LIS Library. Your digital world under your control.">
+<title>LIS Library — Official</title>
 
 <style>
 :root {
-  --bg: #101014;
-  --sidebar: #15151b;
-  --panel: #19191f;
-  --panel2: #222129;
-  --pink: #F08AB8;
-  --pink2: #C66B99;
-  --text: #F5F2F4;
-  --muted: #aaa4ae;
-  --border: #302b33;
+ --bg:#0D0D12;
+ --panel:#191820;
+ --panel2:#211E29;
+ --pink:#F08AB8;
+ --bright:#FF72B6;
+ --white:#F7F3F7;
+ --muted:#AAA4B2;
+ --border:#302A38;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Segoe UI,Arial,sans-serif;
+ line-height:1.6;
+ overflow-x:hidden;
 }
 
-html {
-  scroll-behavior: smooth;
+a{text-decoration:none;color:inherit}
+
+.container{
+ width:min(1150px,88%);
+ margin:auto;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", Arial, sans-serif;
-  line-height: 1.6;
+header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(13,13,18,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+nav{
+ min-height:76px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
 }
 
-.layout {
-  display: flex;
-  min-height: 100vh;
+.brand{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--pink);
 }
 
-/* SIDEBAR */
+.brand span{color:white}
 
-.sidebar {
-  width: 245px;
-  background: var(--sidebar);
-  border-right: 1px solid var(--border);
-  padding: 28px 18px;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  flex-direction: column;
-  z-index: 10;
+.navlinks{
+ display:flex;
+ gap:27px;
+ align-items:center;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--pink);
-  margin: 4px 10px 38px;
-  text-shadow: 0 0 15px rgba(240,138,184,.15);
-  transition: .25s;
+.navlinks a{
+ color:var(--muted);
+ font-size:13px;
+ transition:.2s;
 }
 
-.logo:hover {
-  text-shadow: 0 0 18px rgba(240,138,184,.45);
+.navlinks a:hover{color:var(--pink)}
+
+.nav-download{
+ color:#170F16!important;
+ background:var(--pink);
+ padding:10px 17px;
+ border-radius:7px;
+ font-weight:700;
 }
 
-.logo span {
-  color: var(--pink);
+.hero{
+ min-height:620px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ background:
+ radial-gradient(ellipse at 85% 35%,rgba(240,138,184,.17),transparent 42%),
+ radial-gradient(ellipse at 10% 80%,rgba(110,65,130,.12),transparent 40%);
+ border-bottom:1px solid var(--border);
 }
 
-.nav-label {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #77717b;
-  margin: 15px 12px 10px;
-  font-weight: bold;
+.hero-content{
+ padding:100px 0 65px;
 }
 
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 12px 14px;
-  margin: 3px 0;
-  color: var(--muted);
-  border-radius: 8px;
-  font-size: 14px;
-  transition: .2s;
+.eyebrow{
+ color:var(--pink);
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:800;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  background: #332330;
-  color: var(--pink);
+.hero h1{
+ font-size:clamp(43px,7vw,78px);
+ line-height:1.04;
+ letter-spacing:-3px;
+ margin:25px 0;
+ max-width:850px;
 }
 
-.nav-link .ico {
-  font-size: 17px;
-  width: 22px;
-  text-align: center;
+.hero h1 span{color:var(--pink)}
+
+.hero p{
+ max-width:560px;
+ color:var(--muted);
+ font-size:16px;
+ margin-bottom:32px;
 }
 
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 15px 10px 0;
-  border-top: 1px solid var(--border);
-  color: #77717b;
-  font-size: 12px;
+.buttons{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
 }
 
-/* MAIN */
-
-main {
-  margin-left: 245px;
-  width: calc(100% - 245px);
-  min-width: 0;
+.button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:13px 22px;
+ border-radius:8px;
+ font-size:13px;
+ font-weight:800;
+ transition:.25s;
 }
 
-.topbar {
-  height: 70px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 5%;
-  background: #121217;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+.primary{
+ background:var(--pink);
+ color:#171019;
+ box-shadow:0 0 25px rgba(240,138,184,.12);
 }
 
-.top-title {
-  font-size: 14px;
-  color: var(--muted);
+.primary:hover{
+ background:var(--bright);
+ transform:translateY(-3px);
+ box-shadow:0 8px 30px rgba(240,138,184,.24);
 }
 
-.version {
-  font-size: 11px;
-  color: var(--pink);
-  background: #332330;
-  padding: 6px 12px;
-  border-radius: 20px;
+.secondary{
+ border:1px solid var(--border);
+ color:var(--white);
 }
 
-/* HERO */
-
-.hero {
-  padding: 100px 8%;
-  min-height: 510px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(ellipse at 80% 20%, #48283a 0%, transparent 45%),
-    linear-gradient(120deg, #15151b, #101014);
-  border-bottom: 1px solid var(--border);
+.secondary:hover{
+ border-color:var(--pink);
+ color:var(--pink);
 }
 
-.eyebrow {
-  color: var(--pink);
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin-bottom: 22px;
+/* APP PREVIEW */
+
+.preview-section{
+ padding:65px 0 85px;
 }
 
-.hero h1 {
-  font-size: clamp(38px, 6vw, 67px);
-  line-height: 1.12;
-  max-width: 750px;
-  margin-bottom: 23px;
+.preview{
+ background:linear-gradient(145deg,#211E29,#131218);
+ border:1px solid #443443;
+ border-radius:17px;
+ overflow:hidden;
+ box-shadow:0 25px 90px rgba(0,0,0,.4);
 }
 
-.hero h1 span {
-  color: var(--pink);
+.preview-top{
+ height:52px;
+ display:flex;
+ align-items:center;
+ padding:0 20px;
+ gap:8px;
+ background:#191720;
+ border-bottom:1px solid var(--border);
 }
 
-.hero p {
-  color: var(--muted);
-  max-width: 550px;
-  font-size: 16px;
-  margin-bottom: 30px;
+.dot{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#554454;
 }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+.preview-name{
+ margin-left:12px;
+ color:var(--pink);
+ font-size:12px;
+ font-weight:800;
 }
 
-/* BUTTONS */
-
-.btn {
-  padding: 13px 23px;
-  border-radius: 7px;
-  background: var(--pink);
-  color: #171018;
-  font-size: 13px;
-  font-weight: bold;
-  transition: .25s;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid transparent;
-  cursor: pointer;
+.preview-body{
+ display:grid;
+ grid-template-columns:155px 1fr;
+ min-height:300px;
 }
 
-.btn:hover {
-  background: #ffacd0;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(240,138,184,.15);
+.preview-side{
+ background:#15141B;
+ padding:22px 14px;
+ border-right:1px solid var(--border);
 }
 
-.btn-outline {
-  background: transparent;
-  border: 1px solid #66505f;
-  color: var(--text);
+.preview-side div{
+ font-size:12px;
+ color:var(--muted);
+ padding:10px;
+ margin-bottom:5px;
+ border-radius:6px;
 }
 
-.btn-outline:hover {
-  background: #332330;
-  color: var(--pink);
+.preview-side .selected{
+ color:var(--pink);
+ background:#392635;
 }
+
+.preview-main{padding:25px}
+
+.preview-main h3{
+ font-size:22px;
+ margin-bottom:6px;
+}
+
+.preview-main p{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:20px;
+}
+
+.game-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.game{
+ min-height:110px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:15px;
+ background:linear-gradient(140deg,#322433,#1b1a23);
+ display:flex;
+ flex-direction:column;
+ justify-content:end;
+}
+
+.game:nth-child(2){
+ background:linear-gradient(140deg,#29213c,#171822);
+}
+
+.game:nth-child(3){
+ background:linear-gradient(140deg,#392632,#19171d);
+}
+
+.game strong{font-size:12px}
+.game small{color:#B9AAB8;font-size:10px}
 
 /* SECTIONS */
 
-section {
-  padding: 75px 8%;
-  scroll-margin-top: 85px;
+section.content-section{padding:85px 0}
+
+.section-top{margin-bottom:35px}
+
+.section-top small{
+ color:var(--pink);
+ letter-spacing:3px;
+ font-size:10px;
+ font-weight:800;
 }
 
-.section-heading {
-  margin-bottom: 32px;
+.section-top h2{
+ font-size:clamp(28px,4vw,42px);
+ margin:9px 0;
 }
 
-.section-heading small {
-  color: var(--pink);
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: bold;
+.section-top p{
+ color:var(--muted);
+ font-size:14px;
+ max-width:570px;
 }
 
-.section-heading h2 {
-  font-size: 30px;
-  margin-top: 5px;
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
 }
 
-.section-heading p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-top: 8px;
+.feature{
+ padding:27px;
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ transition:.25s;
 }
 
-/* CARDS */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.feature:hover{
+ transform:translateY(-6px);
+ border-color:var(--pink);
+ background:var(--panel2);
 }
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 11px;
-  transition: .25s;
+.feature-icon{
+ width:43px;
+ height:43px;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ background:#392635;
+ color:var(--pink);
+ font-size:21px;
+ margin-bottom:20px;
 }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--pink2);
-  background: #211c23;
+.feature h3{font-size:16px;margin-bottom:8px}
+.feature p{font-size:13px;color:var(--muted)}
+
+/* ABOUT */
+
+.about{
+ background:#15141B;
+ border-top:1px solid var(--border);
+ border-bottom:1px solid var(--border);
 }
 
-.card-icon {
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #332330;
-  color: var(--pink);
-  font-size: 23px;
-  border-radius: 10px;
-  margin-bottom: 18px;
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
 }
 
-.card h3 {
-  font-size: 17px;
-  margin-bottom: 9px;
+.about-visual{
+ min-height:240px;
+ border:1px solid #483344;
+ border-radius:15px;
+ background:
+ radial-gradient(circle at 50% 50%,#553148,transparent 60%),
+ #191720;
+ display:grid;
+ place-items:center;
 }
 
-.card p {
-  color: var(--muted);
-  font-size: 13px;
+.about-logo{
+ font-size:clamp(40px,7vw,65px);
+ font-weight:900;
+ color:var(--pink);
+ letter-spacing:3px;
+ text-shadow:0 0 35px rgba(240,138,184,.35);
+}
+
+.about-text p{
+ color:var(--muted);
+ font-size:14px;
+ margin-top:15px;
 }
 
 /* DOWNLOAD */
 
-.download {
-  background:
-    radial-gradient(ellipse at center, #382333 0%, transparent 75%),
-    #15151b;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  text-align: center;
+.download{
+ padding:90px 0;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,rgba(240,138,184,.15),transparent 65%);
 }
 
-.download-content {
-  max-width: 650px;
-  margin: auto;
+.download h2{
+ font-size:clamp(30px,5vw,46px);
+ margin:12px 0;
 }
 
-.download h2 {
-  font-size: 35px;
-  margin: 12px 0;
+.download p{
+ color:var(--muted);
+ font-size:14px;
+ max-width:550px;
+ margin:0 auto 27px;
 }
 
-.download p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 28px;
-}
-
-.download .btn {
-  padding: 15px 30px;
-}
-
-.download-note {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 17px;
-}
-
-/* ABOUT */
-
-.about {
-  background: #15151b;
-  border-bottom: 1px solid var(--border);
-}
-
-.about-box {
-  max-width: 750px;
-}
-
-.about-box p {
-  color: var(--muted);
-  font-size: 15px;
-  margin-top: 15px;
+.download-note{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:17px;
 }
 
 /* NEWS */
 
-.news-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 10px;
-  transition: .2s;
+.news-card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:25px;
 }
 
-.news-card:hover {
-  border-color: var(--pink2);
+.news-card small{
+ color:var(--pink);
+ font-weight:800;
+ letter-spacing:2px;
 }
 
-.news-tag {
-  color: var(--pink);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: bold;
-}
-
-.news-card h3 {
-  margin: 12px 0 8px;
-}
-
-.news-card p {
-  color: var(--muted);
-  font-size: 13px;
-}
+.news-card h3{margin:10px 0}
+.news-card p{font-size:13px;color:var(--muted)}
 
 /* FOOTER */
 
-footer {
-  padding: 30px 8%;
-  background: #0c0c10;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  color: #817a84;
-  font-size: 12px;
+footer{
+ padding:30px 0;
+ border-top:1px solid var(--border);
+ background:#0A0A0E;
 }
 
-footer strong {
-  color: var(--pink);
+.footer-inner{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
 }
 
-footer a:hover {
-  color: var(--pink);
+footer p{font-size:12px;color:var(--muted)}
+footer strong{color:var(--pink)}
+footer a:hover{color:var(--pink)}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+ .navlinks{gap:12px}
+ .navlinks a{font-size:11px}
+ .nav-download{display:none}
+ .hero{min-height:530px}
+ .hero-content{padding:75px 0}
+ .preview-body{grid-template-columns:105px 1fr}
+ .preview-side{padding:15px 7px}
+ .preview-side div{font-size:10px;padding:8px 5px}
+ .preview-main{padding:15px}
+ .game-grid{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ .about-grid{grid-template-columns:1fr}
 }
 
-/* MOBILE */
-
-@media(max-width: 850px) {
-
-  .sidebar {
-    width: 100%;
-    height: 65px;
-    bottom: auto;
-    right: 0;
-    padding: 0 15px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .logo {
-    margin: 0;
-    font-size: 20px;
-  }
-
-  .sidebar nav {
-    display: flex;
-    gap: 4px;
-  }
-
-  .nav-label,
-  .sidebar-bottom,
-  .nav-link span:not(.ico) {
-    display: none;
-  }
-
-  .nav-link {
-    padding: 10px;
-    margin: 0;
-  }
-
-  .nav-link .ico {
-    width: auto;
-  }
-
-  main {
-    margin-left: 0;
-    width: 100%;
-    padding-top: 65px;
-  }
-
-  .topbar {
-    height: 53px;
-  }
-
-  .hero {
-    padding: 75px 7%;
-    min-height: 430px;
-  }
-
-  section {
-    padding: 60px 7%;
-  }
-
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    padding: 25px 7%;
-  }
-}
-
-@media(max-width: 380px) {
-  .logo {
-    font-size: 17px;
-  }
-
-  .nav-link {
-    padding: 8px;
-  }
+@media(max-width:420px){
+ .container{width:91%}
+ .brand{font-size:18px}
+ .navlinks{gap:9px}
+ .navlinks a{font-size:10px}
+ .hero h1{letter-spacing:-2px}
+ .preview-body{grid-template-columns:80px 1fr}
+ .game{min-height:90px;padding:9px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="layout">
+<header>
+ <nav class="container">
+  <a href="#inicio" class="brand">LIS<span> LIBRARY</span></a>
 
-<aside class="sidebar">
-
-  <a href="#inicio" class="logo">LIS <span>LIBRARY</span></a>
-
-  <nav>
-    <div class="nav-label">GENERAL</div>
-
-    <a class="nav-link active" href="#inicio">
-      <span class="ico">⌂</span>
-      <span>Inicio</span>
-    </a>
-
-    <a class="nav-link" href="#caracteristicas">
-      <span class="ico">▦</span>
-      <span>Características</span>
-    </a>
-
-    <div class="nav-label">INFORMACIÓN</div>
-
-    <a class="nav-link" href="#novedades">
-      <span class="ico">✦</span>
-      <span>Novedades</span>
-    </a>
-
-    <a class="nav-link" href="#acerca">
-      <span class="ico">ⓘ</span>
-      <span>Acerca de</span>
-    </a>
-
-    <a class="nav-link" href="#descargas">
-      <span class="ico">↓</span>
-      <span>Descargas</span>
-    </a>
-  </nav>
-
-  <div class="sidebar-bottom">
-    LIS Library Official Website
+  <div class="navlinks">
+   <a href="#inicio">Inicio</a>
+   <a href="#features">Funciones</a>
+   <a href="#about">Proyecto</a>
+   <a href="#downloads" class="nav-download">Descargar</a>
   </div>
-
-</aside>
+ </nav>
+</header>
 
 <main>
 
-<header class="topbar">
-  <div class="top-title">Inicio / LIS Library</div>
-  <div class="version">PROYECTO EN DESARROLLO</div>
-</header>
+<section class="hero" id="inicio">
+ <div class="container hero-content">
 
-<!-- HOME -->
-
-<div class="hero" id="inicio">
-
-  <div class="eyebrow">YOUR DIGITAL LIBRARY</div>
+  <div class="eyebrow">INTRODUCING LIS LIBRARY</div>
 
   <h1>
-    Tu colección.<br>
-    <span>Tu propio espacio.</span>
+   Your digital world.<br>
+   <span>Under your control.</span>
   </h1>
 
   <p>
-    LIS Library reúne tus juegos y aplicaciones
-    en una biblioteca digital sencilla,
-    organizada y personalizable.
+   Una nueva forma de organizar tus juegos y aplicaciones.
+   Tu colección, tus preferencias y tu propio espacio digital.
   </p>
 
-  <div class="actions">
-
-    <a href="#descargas" class="btn">
-      ↓ Descargar LIS Library
-    </a>
-
-    <a href="https://github.com/lis7897/LIS-Library"
-       target="_blank" rel="noopener"
-       class="btn btn-outline">
-      Ver en GitHub ↗
-    </a>
-
+  <div class="buttons">
+   <a class="button primary" href="#downloads">↓ Explorar descargas</a>
+   <a class="button secondary"
+      href="https://github.com/lis7897/LIS-Library"
+      target="_blank" rel="noopener">Ver proyecto ↗</a>
   </div>
 
-</div>
-
-<!-- FEATURES -->
-
-<section id="caracteristicas">
-
-  <div class="section-heading">
-    <small>EXPERIENCIA LIS</small>
-    <h2>Una biblioteca diferente.</h2>
-    <p>Todo lo que necesitás para organizar tu mundo digital.</p>
-  </div>
-
-  <div class="grid">
-
-    <article class="card">
-      <div class="card-icon">▣</div>
-      <h3>Biblioteca personal</h3>
-      <p>Reuní tus juegos y aplicaciones en un solo espacio.</p>
-    </article>
-
-    <article class="card">
-      <div class="card-icon">⚡</div>
-      <h3>Acceso rápido</h3>
-      <p>Encontrá y abrí tus programas desde tu biblioteca.</p>
-    </article>
-
-    <article class="card">
-      <div class="card-icon">✿</div>
-      <h3>Estilo personalizado</h3>
-      <p>Una interfaz moderna con identidad visual propia.</p>
-    </article>
-
-  </div>
-
+ </div>
 </section>
 
-<!-- DOWNLOAD -->
+<section class="preview-section">
+ <div class="container">
 
-<section class="download" id="descargas">
+  <div class="preview">
+   <div class="preview-top">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="preview-name">LIS LIBRARY — CONCEPT</div>
+   </div>
 
-  <div class="download-content">
+   <div class="preview-body">
+    <aside class="preview-side">
+     <div class="selected">▦ Biblioteca</div>
+     <div>◈ Juegos</div>
+     <div>▣ Aplicaciones</div>
+     <div>☆ Favoritos</div>
+     <div>⚙ Ajustes</div>
+    </aside>
 
-    <div class="eyebrow">GET LIS LIBRARY</div>
+    <div class="preview-main">
+     <h3>Mi colección</h3>
+     <p>Todo lo que necesitás, organizado en un solo lugar.</p>
 
-    <h2>Tu biblioteca te espera.</h2>
-
-    <p>
-      Descubrí LIS Library y organizá tus juegos
-      y aplicaciones desde una única interfaz.
-      Consultá las versiones disponibles en nuestro
-      repositorio oficial.
-    </p>
-
-    <a
-      href="https://github.com/lis7897/LIS-Library/releases/latest"
-      target="_blank"
-      rel="noopener"
-      class="btn">
-      ↓ DESCARGAR PARA WINDOWS
-    </a>
-
-    <span class="download-note">
-      Windows · Consultá las versiones y archivos disponibles.
-    </span>
-
-  </div>
-
-</section>
-
-<!-- ABOUT -->
-
-<section class="about" id="acerca">
-
-  <div class="about-box">
-
-    <div class="section-heading">
-      <small>CONOCÉ EL PROYECTO</small>
-      <h2>¿Qué es LIS Library?</h2>
+     <div class="game-grid">
+      <div class="game">
+       <strong>Game Collection</strong>
+       <small>Juegos</small>
+      </div>
+      <div class="game">
+       <strong>Applications</strong>
+       <small>Software</small>
+      </div>
+      <div class="game">
+       <strong>Favorites</strong>
+       <small>Tu selección</small>
+      </div>
+     </div>
     </div>
-
-    <p>
-      LIS Library es un proyecto independiente
-      creado para ofrecer una forma cómoda
-      de organizar juegos y aplicaciones.
-    </p>
-
-    <p>
-      Nuestro objetivo es desarrollar una
-      experiencia sencilla, personalizable
-      y en constante evolución.
-    </p>
-
-    <p>
-      Cada actualización busca mejorar
-      la experiencia y ampliar las posibilidades
-      de la biblioteca.
-    </p>
-
+   </div>
   </div>
 
+ </div>
 </section>
 
-<!-- NEWS -->
+<section class="content-section" id="features">
+ <div class="container">
 
-<section id="novedades">
-
-  <div class="section-heading">
-    <small>ACTUALIZACIONES</small>
-    <h2>Novedades del proyecto.</h2>
-    <p>Conocé el estado y la evolución de LIS Library.</p>
+  <div class="section-top">
+   <small>BUILT FOR YOUR WORLD</small>
+   <h2>Más que una biblioteca.</h2>
+   <p>Una experiencia diseñada para simplificar tu colección digital.</p>
   </div>
 
-  <div class="news-card">
+  <div class="features">
 
-    <div class="news-tag">SITIO OFICIAL</div>
+   <article class="feature">
+    <div class="feature-icon">▦</div>
+    <h3>Organización inteligente</h3>
+    <p>Reuní tus juegos y aplicaciones en un mismo espacio.</p>
+   </article>
 
-    <h3>¡Bienvenidos a LIS Library!</h3>
+   <article class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Acceso directo</h3>
+    <p>Accedé fácilmente a los programas de tu colección.</p>
+   </article>
 
-    <p>
-      Nuestra página oficial ya está disponible.
-      Estamos preparando las próximas novedades
-      y futuras versiones de la aplicación.
-    </p>
+   <article class="feature">
+    <div class="feature-icon">✧</div>
+    <h3>Personalización</h3>
+    <p>Una experiencia visual con identidad propia.</p>
+   </article>
 
   </div>
-
+ </div>
 </section>
 
-<!-- FOOTER -->
+<section class="content-section about" id="about">
+ <div class="container about-grid">
 
-<footer>
+  <div class="about-text">
+   <div class="section-top">
+    <small>THE PROJECT</small>
+    <h2>Conocé LIS Library.</h2>
+   </div>
 
-  <div>
-    © 2026 <strong>LIS LIBRARY</strong>
+   <p>
+    LIS Library es un proyecto independiente que busca
+    ofrecer una forma cómoda y personalizable de organizar
+    juegos y aplicaciones.
+   </p>
+
+   <p>
+    Estamos construyendo una experiencia propia,
+    trabajando en nuevas funciones y mejoras.
+   </p>
   </div>
 
-  <div>
-    <a href="https://github.com/lis7897/LIS-Library"
-       target="_blank" rel="noopener">
-       GitHub
-    </a>
-
-    &nbsp; · &nbsp;
-
-    Desarrollado por LIS
+  <div class="about-visual">
+   <div class="about-logo">LIS.</div>
   </div>
 
-</footer>
+ </div>
+</section>
+
+<section class="download" id="downloads">
+ <div class="container">
+
+  <div class="eyebrow">GET LIS LIBRARY</div>
+
+  <h2>Tu próxima biblioteca empieza aquí.</h2>
+
+  <p>
+   Consultá las versiones disponibles y las futuras
+   actualizaciones de LIS Library desde nuestro repositorio oficial.
+  </p>
+
+  <a class="button primary"
+     href="https://github.com/lis7897/LIS-Library/releases/latest"
+     target="_blank" rel="noopener">
+     ↓ DESCARGAR LIS LIBRARY
+  </a>
+
+  <span class="download-note">
+   Windows · Los archivos de instalación estarán disponibles en Releases.
+  </span>
+
+ </div>
+</section>
+
+<section class="content-section" id="news">
+ <div class="container">
+
+  <div class="section-top">
+   <small>WHAT'S NEW</small>
+   <h2>Últimas novedades.</h2>
+  </div>
+
+  <article class="news-card">
+   <small>WEB EXPERIENCE</small>
+   <h3>Una nueva identidad para LIS Library.</h3>
+   <p>
+    Estamos trabajando en una nueva experiencia visual
+    para la aplicación y su sitio oficial.
+   </p>
+  </article>
+
+ </div>
+</section>
 
 </main>
-</div>
 
-<script>
-const links = document.querySelectorAll('.nav-link');
+<footer>
+ <div class="container footer-inner">
+  <p>© 2026 <strong>LIS LIBRARY</strong></p>
 
-const sections = document.querySelectorAll(
-  'main section, .hero'
-);
-
-const observer = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-
-      const id = entry.target.id;
-
-      links.forEach(link => {
-
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === '#' + id
-        );
-
-      });
-
-    }
-
-  });
-
-}, { threshold: 0.25 });
-
-sections.forEach(section => observer.observe(section));
-</script>
+  <p>
+   <a href="https://github.com/lis7897/LIS-Library"
+      target="_blank" rel="noopener">GitHub</a>
+   · Independent project by LIS
+  </p>
+ </div>
+</footer>
 
 </body>
 </html>
