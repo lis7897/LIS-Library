@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -132,13 +132,6 @@ nav {
   color:var(--pink);
 }
 
-.disabled {
-  background:#29232D;
-  color:#AAA2B2;
-  border-color:var(--border);
-  cursor:not-allowed;
-}
-
 /* HERO */
 
 .hero {
@@ -191,7 +184,7 @@ nav {
   gap:12px;
 }
 
-/* LOGO PRESENTATION */
+/* LOGO */
 
 .logo-section {
   padding:55px 0 70px;
@@ -206,9 +199,7 @@ nav {
   transition:.3s;
 }
 
-.logo-display:hover {
-  transform:scale(1.035);
-}
+.logo-display:hover { transform:scale(1.035); }
 
 .logo-display img {
   display:block;
@@ -496,9 +487,7 @@ section.content { padding:80px 0; }
   cursor:pointer;
 }
 
-.copy-btn:hover {
-  background:#493047;
-}
+.copy-btn:hover { background:#493047; }
 
 .donation-note {
   margin-top:23px;
@@ -736,6 +725,8 @@ footer strong { color:var(--pink); }
 </div>
 </section>
 
+<!-- DOWNLOAD -->
+
 <section class="download" id="downloads">
 <div class="container">
   <div class="eyebrow">GET LIS LIBRARY</div>
@@ -743,19 +734,25 @@ footer strong { color:var(--pink); }
   <h2>Tu biblioteca te espera.</h2>
 
   <p>
-    Estamos preparando la versión descargable de LIS Library.
-    Muy pronto vas a poder obtenerla desde esta página.
+    Ya está disponible LIS Library 1.1.0 Beta.
+    Descargá el instalador oficial y comenzá a organizar
+    tus juegos y aplicaciones.
   </p>
 
-  <button class="button disabled" disabled>
-    ↓ PRÓXIMAMENTE
-  </button>
+  <a
+    href="LIS%20Library%20Setup%201.1.0.Beta.exe"
+    class="button primary"
+    download>
+    ↓ DESCARGAR LIS LIBRARY
+  </a>
 
   <span class="download-note">
-    La descarga estará disponible cuando publiquemos el instalador oficial.
+    Versión 1.1.0 Beta · Windows · Instalador oficial
   </span>
 </div>
 </section>
+
+<!-- DONATIONS -->
 
 <section class="content donations" id="donations">
 <div class="container">
@@ -775,7 +772,7 @@ footer strong { color:var(--pink); }
       <h3>Mercado Pago</h3>
       <p>Apoyá el proyecto desde Argentina.</p>
 
-      <div class="alias" id="mpAlias">lis1308</div>
+      <div class="alias" id="mpAlias">lis1308.</div>
 
       <button class="copy-btn"
         onclick="copyAlias('mpAlias',this)">
@@ -804,6 +801,8 @@ footer strong { color:var(--pink); }
   </p>
 </div>
 </section>
+
+<!-- NEWS -->
 
 <section class="content" id="news">
 <div class="container">
@@ -857,3 +856,4 @@ async function copyAlias(id,button) {
 
 </body>
 </html>
+```
